@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://inventory.title">
+    <data>
+        <collection id="inventoryReportDc"
+                    class="com.company.inkafarma_project.entity.InventoryReport"/>
+    </data>
+    <layout>
+        <dataGrid id="reportTable"
+                  dataContainer="inventoryReportDc"
+                  width="100%"
+                  height="100%">
+            <columns>
+                <column property="productName"   header="Product"/>
+                <column property="currentStock"  header="Current Stock"/>
+                <column property="expirationDate" header="Expiration Date"/>
+                <column property="daysLeft"      header="Days Left"/>
+                <column property="purchasePrice" header="Purchase Price"/>
+                <column property="totalValue"    header="Total Value"/>
+            </columns>
+        </dataGrid>
+    </layout>
+</view>

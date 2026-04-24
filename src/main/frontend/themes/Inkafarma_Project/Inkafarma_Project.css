@@ -1,0 +1,12 @@
+/* Define your styles here */
+
+:root {
+  --lumo-primary-color: #EC2026; /* Red */
+  --lumo-primary-color-50pct: rgba(236, 32, 38, 0.5);
+  --lumo-primary-color-10pct: rgba(236, 32, 38, 0.1);
+  --lumo-primary-text-color: #000000; /* White text on red buttons */
+}
+
+.jmix-main-view-section {
+  background-color: #FBEB08; /* Yellow */
+}

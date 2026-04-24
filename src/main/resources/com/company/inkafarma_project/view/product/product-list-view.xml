@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      xmlns:c="http://jmix.io/schema/flowui/jpql-condition"
+      title="msg://productListView.title"
+      focusComponent="productsDataGrid">
+    <data>
+        <collection id="productsDc"
+                    class="com.company.inkafarma_project.entity.Product">
+            <fetchPlan extends="_base">
+                <property name="supplier" fetchPlan="_base"/>
+            </fetchPlan>
+            <loader id="productsDl" readOnly="true">
+                <query>
+                    <![CDATA[select e from Product e]]>
+                </query>
+            </loader>
+        </collection>
+    </data>
+    <facets>
+        <dataLoadCoordinator auto="true"/>
+        <urlQueryParameters>
+            <genericFilter component="genericFilter"/>
+            <pagination component="pagination"/>
+        </urlQueryParameters>
+    </facets>
+    <actions>
+        <action id="selectAction" type="lookup_select"/>
+        <action id="discardAction" type="lookup_discard"/>
+    </actions>
+    <layout>
+        <genericFilter id="genericFilter"
+                       dataLoader="productsDl">
+            <properties include=".*"/>
+        </genericFilter>
+        <hbox id="buttonsPanel" classNames="buttons-panel">
+            <startSlot>
+                <button id="createButton" action="productsDataGrid.createAction"/>
+                <button id="editButton" action="productsDataGrid.editAction"/>
+                <button id="refreshButton" action="productsDataGrid.refreshAction"/>
+                <button id="removeButton" action="productsDataGrid.removeAction"/>
+            </startSlot>
+            <endSlot>
+                <simplePagination id="pagination" dataLoader="productsDl"/>
+            </endSlot>
+        </hbox>
+        <dataGrid id="productsDataGrid"
+                  width="100%"
+                  minHeight="20em"
+                  dataContainer="productsDc"
+                  columnReorderingAllowed="true">
+            <actions>
+                <action id="createAction" type="list_create"/>
+                <action id="editAction" type="list_edit"/>
+                <action id="refreshAction" type="list_refresh"/>
+                <action id="removeAction" type="list_remove"/>
+            </actions>
+            <columns resizable="true">
+                <column property="name"/>
+                <column property="barcode"/>
+                <column property="category"/>
+                <column property="measurementUnit"/>
+                <column property="status"/>
+                <column property="currentStock"/>
+                <column property="purchasePrice"/>
+                <column property="supplier"/>
+                <column property="expirationDate"/>
+            </columns>
+        </dataGrid>
+        <hbox id="lookupActions" visible="false">
+            <button id="selectButton" action="selectAction"/>
+            <button id="discardButton" action="discardAction"/>
+        </hbox>
+    </layout>
+</view>

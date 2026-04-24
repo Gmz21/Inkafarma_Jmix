@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<menu-config xmlns="http://jmix.io/schema/flowui/menu">
+
+    <menu id="application" title="msg://com.company.inkafarma_project/menu.application.title" opened="true">
+        <item view="User.list" title="msg://com.company.inkafarma_project.view.user/UserListView.title"/>
+        <item view="Product.list" title="msg://com.company.inkafarma_project.view.product/productListView.title"/>
+        <item view="Supplier.list" title="msg://com.company.inkafarma_project.view.supplier/supplierListView.title"/>
+        <item view="StockMovement.list"
+              title="msg://com.company.inkafarma_project.view.stockmovement/stockMovementListView.title"/>
+        <item view="DemandView" title="msg://com.company.inkafarma_project.view.demand/demandView.title"/>
+        <item view="Inventory" title="msg://com.company.inkafarma_project.view.inventory/inventory.title"/>
+    </menu>
+
+</menu-config>

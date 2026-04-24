@@ -1,0 +1,34 @@
+package com.company.inkafarma_project.entity;
+
+import io.jmix.core.metamodel.datatype.EnumClass;
+
+import org.springframework.lang.Nullable;
+
+
+public enum MeasurementUnit implements EnumClass<String> {
+
+    UNIT("U"),
+    BOX("C"),
+    BOTTLE("F"),
+    BLISTER("L");
+
+    private final String id;
+
+    MeasurementUnit(String id) {
+        this.id = id;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    @Nullable
+    public static MeasurementUnit fromId(String id) {
+        for (MeasurementUnit at : MeasurementUnit.values()) {
+            if (at.getId().equals(id)) {
+                return at;
+            }
+        }
+        return null;
+    }
+}

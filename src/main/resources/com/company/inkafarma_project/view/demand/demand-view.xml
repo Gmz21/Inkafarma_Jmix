@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<view xmlns="http://jmix.io/schema/flowui/view"
+      title="msg://demandView.title">
+    <data>
+        <collection id="demandAnalysisDc"
+                    class="com.company.inkafarma_project.entity.DemandAnalysis"/>
+    </data>
+    <layout>
+        <dataGrid id="demandTable"
+                  dataContainer="demandAnalysisDc"
+                  width="100%">
+            <columns>
+                <column property="productName"   header="Products"/>
+                <column property="totalEntries"  header="Total Entries"/>
+                <column property="totalExits"    header="Total Exits"/>
+            </columns>
+        </dataGrid>
+    </layout>
+</view>
